@@ -393,9 +393,11 @@ suitable for use with `face-remap-add-relative`."
         (bg (face-background f))
         (def-fg (face-foreground 'default))
         (def-bg (face-background 'default))
-        ;; when mode is :both, the perceptual effect is "doubled"
-        (my-frac (if (eq dimmer-adjustment-mode :both)
-                     (/ frac 2.0)
+        (frac-fg (if (eq dimmer-adjustment-mode :both)
+                     (* frac 2.0)
+                   frac))
+        (frac-bg (if (eq dimmer-adjustment-mode :both)
+                     (/ frac 4.0)
                    frac))
         (result '()))
     ;; We shift the desired components of F by FRAC amount toward the `default`
@@ -412,7 +414,7 @@ suitable for use with `face-remap-add-relative`."
             (plist-put result :foreground
                        (dimmer-cached-compute-rgb fg
                                                   def-bg
-                                                  my-frac
+                                                  frac-fg
                                                   dimmer-use-colorspace))))
     (when (and (or (eq dimmer-adjustment-mode :background)
                    (eq dimmer-adjustment-mode :both))
@@ -422,7 +424,7 @@ suitable for use with `face-remap-add-relative`."
             (plist-put result :background
                        (dimmer-cached-compute-rgb bg
                                                   def-fg
-                                                  my-frac
+                                                  frac-bg
                                                   dimmer-use-colorspace))))
     result))
 
